@@ -1,0 +1,92 @@
+#dials {
+  background: #202021;
+  color-scheme: dark;
+}
+
+.poster:focus-visible,
+.pager a:focus-visible {
+  outline: 2px solid #121212;
+  outline-offset: 4px;
+}
+
+/* DialKit traps the wheel in its inner lists. Here the sidebar does the scrolling. */
+#dials * {
+  overscroll-behavior-y: auto;
+}
+
+/* One poster at a time. */
+[data-view="single"] .pair:not(:has(.is-open)),
+[data-view="single"] .poster:not(.is-open) {
+  display: none;
+}
+
+[data-view="single"] .pair {
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: 100dvh;
+  padding: 20px 20px 72px;
+}
+
+[data-view="single"] .poster {
+  width: min(100%, calc((100dvh - 92px) * var(--artboard-width, 1050) / 1400));
+  cursor: default;
+}
+
+.pager {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #121212;
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.pager[hidden] {
+  display: none;
+}
+
+.pager a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.pager a:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+
+.pager span {
+  min-width: 32px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+main {
+  position: relative;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+
+  #dials {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}

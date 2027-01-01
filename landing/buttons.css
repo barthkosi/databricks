@@ -1,0 +1,74 @@
+.button {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  height: fit-content;
+  align-items: center;
+  justify-content: center;
+  overflow: clip;
+  border-radius: 12px;
+  gap: 8px;
+}
+
+.button-label {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  height: fit-content;
+  font-family: "Host Grotesk", system-ui, sans-serif;
+  font-weight: 500;
+  color: #161420;
+  white-space: nowrap;
+}
+
+.button-shine {
+  position: absolute;
+  top: -0.71px;
+  right: -1px;
+  left: -1px;
+  height: 2px;
+  width: calc(100% + 2px);
+}
+
+.button-primary {
+  padding: 12px 24px;
+  border: 0.71px solid #121212;
+  background: #bdb0fb;
+}
+
+.button-primary .button-label {
+  font-size: 16px;
+  line-height: 16px;
+  letter-spacing: -0.32px;
+}
+
+.button-secondary {
+  padding: 12px 24px;
+  border: 1px solid rgb(20 20 20 / 0.04);
+  background: #ffffff;
+}
+
+.button-secondary .button-shine {
+  top: -1px;
+  right: -1.71px;
+  left: -1.29px;
+  width: calc(100% + 3px);
+}
+
+.button-secondary .button-label {
+  font-size: 16px;
+  line-height: 16px;
+  letter-spacing: -0.32px;
+}
+
+.button-nav {
+  padding: 8px 16px;
+  border: 0.71px solid #121212;
+  background: #bdb0fb;
+}
+
+.button-nav .button-label {
+  font-size: 12px;
+  line-height: 12px;
+  letter-spacing: -0.24px;
+}

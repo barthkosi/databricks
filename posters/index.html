@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>databricks posters</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      id="poster-font"
+      href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="node_modules/dialkit/dist/vanilla/styles.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="posters.css" />
+    <link rel="stylesheet" href="studio.css" />
+  </head>
+  <body>
+    <main>
+      <section class="pair" style="--backdrop: #ffb800">
+        <a class="poster" id="one-brick" href="#one-brick"></a>
+        <a class="poster" id="first-row" href="#first-row"></a>
+      </section>
+      <section class="pair" style="--backdrop: #d9d9d9">
+        <a class="poster" id="every-cell" href="#every-cell"></a>
+        <a class="poster" id="living-systems" href="#living-systems"></a>
+      </section>
+      <section class="pair" style="--backdrop: #8fd3ff">
+        <a class="poster" id="find-each-other" href="#find-each-other"></a>
+        <a class="poster" id="it-clicks" href="#it-clicks"></a>
+      </section>
+      <section class="pair" style="--backdrop: #ffd1ea">
+        <a class="poster" id="ones-and-zeros" href="#ones-and-zeros"></a>
+        <a class="poster" id="three-to-nine" href="#three-to-nine"></a>
+      </section>
+      <section class="pair" style="--backdrop: #ffc999">
+        <a class="poster" id="ones-and-zeros-up" href="#ones-and-zeros-up"></a>
+      </section>
+      <section class="pair" style="--backdrop: #bdb0fb">
+        <a class="poster" id="persistent-memory" href="#persistent-memory"></a>
+        <a class="poster" id="ones-and-zeros-soft" href="#ones-and-zeros-soft"></a>
+      </section>
+      <section class="pair" style="--backdrop: #7ad8ec">
+        <a class="poster" id="three-to-nine-soft" href="#three-to-nine-soft"></a>
+      </section>
+      <nav class="pager" aria-label="Posters" hidden>
+        <a href="#">All posters</a>
+        <a id="previous" aria-label="Previous poster">&larr;</a>
+        <span id="count"></span>
+        <a id="next" aria-label="Next poster">&rarr;</a>
+      </nav>
+    </main>
+    <aside id="dials" aria-label="Poster controls"></aside>
+    <script src="node_modules/dialkit/dist/vanilla/browser.global.js"></script>
+    <script src="brick.js"></script>
+    <script src="posters.js"></script>
+    <script src="studio.js"></script>
+  </body>
+</html>

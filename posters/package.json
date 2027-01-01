@@ -1,0 +1,7 @@
+{
+  "name": "databricks-posters",
+  "private": true,
+  "dependencies": {
+    "dialkit": "^3.0.2"
+  }
+}
