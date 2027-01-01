@@ -8,13 +8,6 @@ wrangler.jsonc
 .wrangler
 .wrangler/**
 
-# Ignore node_modules, then re-include only the DialKit files index.html loads.
-node_modules/*
-!node_modules/dialkit/
-node_modules/dialkit/*
-!node_modules/dialkit/dist/
-node_modules/dialkit/dist/*
-!node_modules/dialkit/dist/vanilla/
-node_modules/dialkit/dist/vanilla/*
-!node_modules/dialkit/dist/vanilla/styles.css
-!node_modules/dialkit/dist/vanilla/browser.global.js
+# Nothing from node_modules is served.
+node_modules
+node_modules/**
