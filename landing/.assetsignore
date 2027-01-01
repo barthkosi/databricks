@@ -1,0 +1,20 @@
+# Keep project metadata and install artifacts off the public asset host.
+package.json
+package-lock.json
+wrangler.jsonc
+.assetsignore
+*.md
+**/*.md
+.wrangler
+.wrangler/**
+
+# Ignore node_modules, then re-include only the DialKit files index.html loads.
+node_modules/*
+!node_modules/dialkit/
+node_modules/dialkit/*
+!node_modules/dialkit/dist/
+node_modules/dialkit/dist/*
+!node_modules/dialkit/dist/vanilla/
+node_modules/dialkit/dist/vanilla/*
+!node_modules/dialkit/dist/vanilla/styles.css
+!node_modules/dialkit/dist/vanilla/browser.global.js
