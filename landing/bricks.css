@@ -24,8 +24,3 @@
   padding-bottom: 160px;
   background: transparent;
 }
-
-/* DialKit traps the wheel in its inner lists. */
-.dialkit-root * {
-  overscroll-behavior-y: auto;
-}

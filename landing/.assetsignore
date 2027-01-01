@@ -1,0 +1,13 @@
+# Keep project metadata and install artifacts off the public asset host.
+package.json
+package-lock.json
+wrangler.jsonc
+.assetsignore
+*.md
+**/*.md
+.wrangler
+.wrangler/**
+
+# Nothing from node_modules is served.
+node_modules
+node_modules/**
