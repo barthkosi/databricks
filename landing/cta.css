@@ -13,15 +13,6 @@
   background: #ffffff;
 }
 
-.cta-background {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 1440px;
-  height: 624px;
-  overflow: clip;
-}
-
 .cta-inner {
   display: flex;
   width: 100%;
