@@ -1,7 +1,10 @@
 /* Covers the whole page, so the wall scrolls with the content on short screens. */
 #brick-field {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 100dvh;
   overflow: hidden;
   pointer-events: none;
   z-index: 0;

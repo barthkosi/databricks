@@ -258,8 +258,78 @@ function wallProfile({ width, height, cols, cell, boxes, navBottom, studHeight, 
   return { edge, floor };
 }
 
+const START_LETTERS = {
+  S: ["01110", "10001", "10000", "01110", "00001", "10001", "01110"],
+  T: ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+  A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
+  R: ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
+};
+
+function startGrid() {
+  const rows = 7;
+  const gap = 1;
+  const letters = ["S", "T", "A", "R", "T"];
+  const cols = letters.length * 5 + (letters.length - 1) * gap;
+  const cells = Array.from({ length: rows }, () => Array(cols).fill(false));
+  letters.forEach((letter, index) => {
+    const origin = index * (5 + gap);
+    START_LETTERS[letter].forEach((line, row) => {
+      [...line].forEach((bit, col) => {
+        if (bit === "1") cells[row][origin + col] = true;
+      });
+    });
+  });
+  return { cells, cols, rows };
+}
+
+function renderStartWord() {
+  const host = document.getElementById("cta-start");
+  if (!host) return;
+
+  shape = LANDING_VALUES.bricks;
+  const random = createRandom(7);
+  const { cells, cols, rows } = startGrid();
+  const scale = 1;
+  const studHeight = shape.studHeight * scale;
+  const width = cols * CELL_W * scale;
+  const height = rows * CELL_H * scale + studHeight;
+  const filled = (c, r) => r >= 0 && r < rows && c >= 0 && c < cols && cells[r][c];
+  const painted = new Map();
+  const palette = [
+    LANDING_VALUES.colors.cyan,
+    LANDING_VALUES.colors.cyan,
+    LANDING_VALUES.colors.amber,
+    LANDING_VALUES.colors.amber,
+    LANDING_VALUES.colors.lilac,
+    LANDING_VALUES.colors.lilac,
+    LANDING_VALUES.colors.stone,
+  ];
+  let art = "";
+
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      if (!filled(c, r)) continue;
+      const near = new Set([painted.get(`${c - 1},${r}`), painted.get(`${c},${r - 1}`)]);
+      const free = palette.filter((color) => !near.has(color));
+      const color = pick(random, free.length ? free : palette);
+      painted.set(`${c},${r}`, color);
+      const cx = (c + 0.5) * CELL_W * scale;
+      const cy = studHeight + (r + 0.5) * CELL_H * scale;
+      art += brick(cx, cy, 1, color, {
+        scale,
+        studs: [!filled(c, r - 1)],
+      });
+    }
+  }
+
+  host.innerHTML = `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">${art}</svg>`;
+}
+
 function renderLandingBricks(v) {
   const field = document.getElementById("brick-field");
+  const hero = document.querySelector(".hero");
+  const heroHeight = `${hero.getBoundingClientRect().height}px`;
+  if (field.style.height !== heroHeight) field.style.height = heroHeight;
   const origin = field.getBoundingClientRect();
   const { width, height } = origin;
   if (!width || !height) return;
@@ -340,5 +410,7 @@ function schedule() {
 
 const resize = new ResizeObserver(schedule);
 resize.observe(document.getElementById("brick-field"));
+resize.observe(document.querySelector(".hero"));
 resize.observe(document.querySelector(".hero-content"));
 document.fonts.ready.then(schedule);
+renderStartWord();
