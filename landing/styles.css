@@ -10,6 +10,10 @@ html {
   background: #ffffff;
 }
 
+::selection {
+  background: #ded7fd;
+}
+
 body {
   position: relative;
   min-height: 100dvh;
